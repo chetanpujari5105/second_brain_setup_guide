@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Second Brain: Obsidian + Claude Setup Guide</title>
+<style>
+  :root{
+    --bg:#0f0f14; --card:#1a1a24; --accent:#7c5cff; --accent2:#00d9c0;
+    --text:#f0f0f5; --muted:#9a9aae; --code:#12121a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background:linear-gradient(160deg,#0f0f14,#1a1030 60%,#0f0f14);
+    color:var(--text); line-height:1.65; padding:0 0 60px;
+  }
+  header{
+    text-align:center; padding:60px 20px 40px;
+  }
+  header h1{
+    font-size:2.4rem; margin:0 0 10px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{color:var(--muted); font-size:1.05rem; max-width:600px; margin:0 auto;}
+  .container{max-width:820px; margin:0 auto; padding:0 20px;}
+  .intro-card{
+    background:var(--card); border-radius:16px; padding:24px 28px; margin:30px 0;
+    border:1px solid #2a2a3a;
+  }
+  .intro-card h2{margin-top:0; color:var(--accent2); font-size:1.1rem;}
+  .step{
+    background:var(--card); border-radius:16px; padding:26px 28px; margin:24px 0;
+    border:1px solid #2a2a3a; position:relative; overflow:hidden;
+  }
+  .step::before{
+    content:""; position:absolute; top:0; left:0; width:4px; height:100%;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+  }
+  .step-number{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#0f0f14; font-weight:700; font-size:0.95rem; margin-right:12px;
+    flex-shrink:0;
+  }
+  .step-title{
+    display:flex; align-items:center; font-size:1.25rem; font-weight:600; margin-bottom:14px;
+  }
+  .step p{margin:10px 0; color:#dcdce8;}
+  .step ul{margin:10px 0; padding-left:22px; color:#dcdce8;}
+  .step li{margin:6px 0;}
+  code, pre{
+    background:var(--code); color:#7ee787; padding:2px 6px; border-radius:6px;
+    font-family:'Consolas','Monaco',monospace; font-size:0.88rem;
+  }
+  pre{
+    display:block; padding:16px; overflow-x:auto; margin:12px 0;
+    border:1px solid #2a2a3a; white-space:pre-wrap; word-break:break-word;
+  }
+  .prompt-box{
+    background:#141020; border-left:3px solid var(--accent); border-radius:10px;
+    padding:14px 16px; margin:12px 0; font-style:italic; color:#c9c2e8;
+  }
+  .tag{
+    display:inline-block; background:rgba(124,92,255,0.15); color:var(--accent2);
+    padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600;
+    margin-bottom:10px; letter-spacing:0.5px;
+  }
+  .note{
+    background:rgba(0,217,192,0.08); border:1px solid rgba(0,217,192,0.3);
+    border-radius:10px; padding:12px 16px; margin:14px 0; font-size:0.92rem; color:#b8f5ec;
+  }
+  .warning{
+    background:rgba(255,90,90,0.08); border:1px solid rgba(255,90,90,0.3);
+    border-radius:10px; padding:12px 16px; margin:14px 0; font-size:0.92rem; color:#ffb3b3;
+  }
+  .final{
+    text-align:center; margin-top:50px; padding:36px 24px;
+    background:linear-gradient(135deg,rgba(124,92,255,0.15),rgba(0,217,192,0.1));
+    border-radius:16px; border:1px solid #2a2a3a;
+  }
+  .final h2{color:var(--accent2); margin-top:0;}
+  .final p{color:var(--muted);}
+  footer{text-align:center; color:var(--muted); font-size:0.85rem; margin-top:40px;}
+  a{color:var(--accent2);}
+  .toc{
+    background:var(--card); border-radius:16px; padding:20px 28px; margin:30px 0;
+    border:1px solid #2a2a3a;
+  }
+  .toc h3{margin-top:0; color:var(--accent);}
+  .toc ol{padding-left:20px; margin:0;}
+  .toc li{margin:6px 0; color:#c9c9d8;}
+  .toc a{text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 Build Your Second Brain</h1>
+  <p>Step-by-step guide to connect <strong>Obsidian</strong> with <strong>Claude</strong> so your AI never forgets a project, note, or idea again.</p>
+</header>
+
+<div class="container">
+
+  <div class="intro-card">
+    <h2>What you're building</h2>
+    <p><strong>Obsidian</strong> = the storage. A free notes app that keeps everything as plain text files on your own computer, forever yours.</p>
+    <p><strong>Claude</strong> = the brain on top. It reads your entire vault, files new info where it belongs, links it, and answers questions across everything you've ever written.</p>
+    <p>Total setup time: about 30–40 minutes. No coding experience required for Steps 1–5.</p>
+  </div>
+
+  <div class="toc">
+    <h3>📋 Steps in this guide</h3>
+    <ol>
+      <li><a href="#step1">Install Claude Desktop</a></li>
+      <li><a href="#step2">Install Obsidian & create your vault</a></li>
+      <li><a href="#step3">Turn on the Local REST API plugin</a></li>
+      <li><a href="#step4">Connect Claude to your vault (MCP)</a></li>
+      <li><a href="#step5">Load yourself into the brain</a></li>
+      <li><a href="#step6">Create your first project folder</a></li>
+      <li><a href="#step7">Open a single project to work in it</a></li>
+      <li><a href="#step8">Build a reusable skill</a></li>
+      <li><a href="#step9">Wire in live data (calendar, email)</a></li>
+      <li><a href="#step10">Put it on autopilot</a></li>
+    </ol>
+  </div>
+
+  <div class="step" id="step1">
+    <div class="step-title"><span class="step-number">1</span> Install Claude Desktop</div>
+    <span class="tag">5 min</span>
+    <p>Go to <code>claude.com/download</code> and download the desktop app for Windows or Mac. Run the installer and open the app.</p>
+    <p>Sign in with your Claude account. You need a <strong>paid plan</strong> (Pro, $20/month) — the free tier won't work for this setup.</p>
+    <p>At the top of the app you'll see three tabs: <strong>Chat</strong>, <strong>Cowork</strong>, and <strong>Code</strong>. Click <strong>Code</strong> — this is Claude Code, the version that can actually read and write files on your computer.</p>
+  </div>
+
+  <div class="step" id="step2">
+    <div class="step-title"><span class="step-number">2</span> Install Obsidian & create your vault</div>
+    <span class="tag">5 min · Free</span>
+    <p>Go to <code>obsidian.md</code> and download Obsidian (it's free). Install and open it.</p>
+    <p>On the welcome screen, click <strong>Create new vault</strong>. Name it something like "brain," pick a folder to store it in, and click <strong>Create</strong>. That folder is now your second brain.</p>
+    <p>Make one test note: click the new-note icon, type a sentence, then type two square brackets and a word like <code>[[goals]]</code>. That becomes a link — the core mechanic of Obsidian. Claude will do this linking automatically later.</p>
+  </div>
+
+  <div class="step" id="step3">
+    <div class="step-title"><span class="step-number">3</span> Turn on the connection inside Obsidian</div>
+    <span class="tag">3 min</span>
+    <p>Claude needs a "door" into your vault. Obsidian opens one with a plugin.</p>
+    <ul>
+      <li>Click the <strong>Settings gear</strong> (bottom left)</li>
+      <li>Click <strong>Community plugins</strong> → <strong>Turn on community plugins</strong></li>
+      <li>Click <strong>Browse</strong>, search for <code>Local REST API</code></li>
+      <li>Click it, then <strong>Install</strong>, then <strong>Enable</strong></li>
+    </ul>
+    <p>Click on <strong>Local REST API</strong> in your installed plugins list to open its settings. You'll see an <strong>API Key</strong> — copy it and keep it for the next step.</p>
+    <div class="note">⚠️ Leave Obsidian open — the connection only works while the app is running.</div>
+  </div>
+
+  <div class="step" id="step4">
+    <div class="step-title"><span class="step-number">4</span> Connect Claude to the vault (MCP)</div>
+    <span class="tag">5 min · Technical</span>
+    <p>Now tell Claude how to reach that door. In the Claude Code tab, paste this command — replace <code>PASTE-YOUR-KEY-HERE</code> with your copied key:</p>
+    <pre>claude mcp add-json obsidian-vault '{ "type": "stdio", "command": "uvx", "args": ["mcp-obsidian"], "env": { "OBSIDIAN_API_KEY": "PASTE-YOUR-KEY-HERE", "OBSIDIAN_HOST": "127.0.0.1", "OBSIDIAN_PORT": "27124" } }'</pre>
+    <div class="warning">Obsidian shows the key with the word "Bearer" in front of it. Do NOT include that word — paste only the string of letters/numbers after it.</div>
+    <p>Test it by typing: <em>"list every file in my Obsidian vault."</em> If Claude reads your notes back, the connection works. If not, make sure Obsidian is still open and the plugin is enabled.</p>
+  </div>
+
+  <div class="step" id="step5">
+    <div class="step-title"><span class="step-number">5</span> Load yourself into the brain</div>
+    <span class="tag">10 min</span>
+    <p>Right now Claude can read your vault but knows nothing about you. Fix that by making Claude interview you. Paste this prompt into Claude:</p>
+    <div class="prompt-box">
+      "You are setting up my second brain. Interview me ONE question at a time to build my profile. Ask about: who I am and what I do, my goals for this year, how I want you to talk to me, my strengths and weaknesses, and my current projects. Wait for each answer before the next question. When finished, write everything into a file called CLAUDE.md at the vault root, structured with headers, so you load it automatically every session."
+    </div>
+    <p>Answer like you're briefing a new co-founder. When it finishes, open <code>CLAUDE.md</code> in your vault — your context is now saved permanently.</p>
+  </div>
+
+  <div class="step" id="step6">
+    <div class="step-title"><span class="step-number">6</span> Create your first project folder</div>
+    <span class="tag">5 min</span>
+    <p>Your CLAUDE.md is the strategy layer. Projects are where work actually happens. Paste this into Claude:</p>
+    <div class="prompt-box">
+      "Create a project folder in my vault called youtube-channel. Inside it, create four folders: Inputs, Process, Outputs, Feedback. Then write a CLAUDE.md inside that project folder describing what this project is, its one goal, and your specific role in helping me hit it. Interview me if you need details."
+    </div>
+    <p>Swap <code>youtube-channel</code> for whatever you're building. You now have a clean pipeline: ideas land in <strong>Inputs</strong>, Claude works in <strong>Process</strong>, finished work goes to <strong>Outputs</strong>, results go to <strong>Feedback</strong>.</p>
+  </div>
+
+  <div class="step" id="step7">
+    <div class="step-title"><span class="step-number">7</span> Open a single project to work in it</div>
+    <span class="tag">2 min</span>
+    <p>Don't work from the giant vault every time. Open just the project so Claude focuses on only that job:</p>
+    <p><code>Click vault name (bottom left) → Manage vaults → Open folder as a vault → pick your project folder → Trust</code></p>
+    <p>Claude now reads only that project's CLAUDE.md — it knows exactly what it's helping with and ignores everything else.</p>
+  </div>
+
+  <div class="step" id="step8">
+    <div class="step-title"><span class="step-number">8</span> Build a reusable skill</div>
+    <span class="tag">5 min</span>
+    <p>A skill is a saved workflow Claude runs on command. Anything you do more than once should become one. Paste inside a project:</p>
+    <div class="prompt-box">
+      "I want to turn this into a reusable skill. Here is how I do [the task], with an example: [paste your example or steps]. Save this as a markdown skill file inside this project's skills folder, with a clear name and a description of when to trigger it."
+    </div>
+    <p>Next time, just say <em>"run the [name] skill"</em> and it executes your exact process instantly. Good candidates: writing captions, scripting Reels, categorizing footage.</p>
+  </div>
+
+  <div class="step" id="step9">
+    <div class="step-title"><span class="step-number">9</span> Wire in live data (calendar, email)</div>
+    <span class="tag">10 min · Optional</span>
+    <p>Static notes are half the brain. Connect what changes in real time. To add Google Calendar, run this in the Claude Code terminal:</p>
+    <pre>claude mcp add google-workspace uvx workspace-mcp --tools calendar</pre>
+    <p>Follow the Google sign-in (OAuth) that opens, and grant read access. Now you can ask Claude to log meeting commitments straight into your tasks project.</p>
+    <div class="note">💡 Always grant read-only access where possible — the brain should read your data, not delete it.</div>
+  </div>
+
+  <div class="step" id="step10">
+    <div class="step-title"><span class="step-number">10</span> Put it on autopilot</div>
+    <span class="tag">5 min</span>
+    <p>Once your skills work, schedule them so the brain maintains itself. In Claude Desktop, open the <strong>Schedule</strong> tab in the sidebar, click <strong>+ New task</strong>, and set:</p>
+    <pre>Frequency: Daily, 7:00am
+Folder: your vault
+Prompt: Check my vault. File anything new sitting in Inputs
+folders into the right place and link it. Flag notes
+that have gone stale. Write me a 3-line summary of what
+changed overnight.</pre>
+    <p>You wake up to a brain that filed itself overnight.</p>
+    <div class="warning">🔒 One rule you never break: keys, not prompts. Telling an agent "don't delete this" is a suggestion, not a safety setting. Control access with read-only, scoped keys — not with words.</div>
+  </div>
+
+  <div class="final">
+    <h2>🎉 You're done!</h2>
+    <p>Before this, Claude forgot you the moment you closed the chat. Now it has a memory of your entire work and life — a vault that holds everything, a model that picks up exactly where it left off, and a graph that grows itself while you sleep. All plain text. All yours.</p>
+  </div>
+
+</div>
+
+<footer>
+  Made for the 2nd Brain build-along · Comment "2nd Brain" if you're following along
+</footer>
+
+</body>
+</html>
